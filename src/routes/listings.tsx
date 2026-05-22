@@ -43,7 +43,7 @@ function Listings() {
   }, [sp]);
 
   const update = (patch: Partial<Search>) => {
-    nav({ search: (prev) => ({ ...prev, ...patch }) as Search });
+    nav({ search: (prev: Search) => ({ ...prev, ...patch }) });
     setVisible(36);
   };
 

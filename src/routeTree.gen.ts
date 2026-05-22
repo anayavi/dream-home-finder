@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ListingsRouteImport } from './routes/listings'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AreasRouteImport } from './routes/areas'
@@ -16,6 +17,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ListingsIdRouteImport } from './routes/listings.$id'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListingsRoute = ListingsRouteImport.update({
   id: '/listings',
   path: '/listings',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/areas': typeof AreasRoute
   '/contact': typeof ContactRoute
   '/listings': typeof ListingsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/listings/$id': typeof ListingsIdRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/areas': typeof AreasRoute
   '/contact': typeof ContactRoute
   '/listings': typeof ListingsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/listings/$id': typeof ListingsIdRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/areas': typeof AreasRoute
   '/contact': typeof ContactRoute
   '/listings': typeof ListingsRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/listings/$id': typeof ListingsIdRoute
 }
 export interface FileRouteTypes {
@@ -80,9 +89,17 @@ export interface FileRouteTypes {
     | '/areas'
     | '/contact'
     | '/listings'
+    | '/sitemap.xml'
     | '/listings/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/areas' | '/contact' | '/listings' | '/listings/$id'
+  to:
+    | '/'
+    | '/about'
+    | '/areas'
+    | '/contact'
+    | '/listings'
+    | '/sitemap.xml'
+    | '/listings/$id'
   id:
     | '__root__'
     | '/'
@@ -90,6 +107,7 @@ export interface FileRouteTypes {
     | '/areas'
     | '/contact'
     | '/listings'
+    | '/sitemap.xml'
     | '/listings/$id'
   fileRoutesById: FileRoutesById
 }
@@ -99,10 +117,18 @@ export interface RootRouteChildren {
   AreasRoute: typeof AreasRoute
   ContactRoute: typeof ContactRoute
   ListingsRoute: typeof ListingsRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/listings': {
       id: '/listings'
       path: '/listings'
@@ -166,6 +192,7 @@ const rootRouteChildren: RootRouteChildren = {
   AreasRoute: AreasRoute,
   ContactRoute: ContactRoute,
   ListingsRoute: ListingsRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
