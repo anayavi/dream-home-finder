@@ -39,7 +39,7 @@ function About() {
             list bungalows in Tilakwadi we've watched go up over three monsoons. We
             list shops on Bauxite Road because we know the owner's grandfather.
           </p>
-          <p className="font-display text-3xl text-cream not-italic">
+          <p className="font-display text-3xl text-foreground not-italic">
             The registry is honest, hand-walked, and held to the same standard we'd
             hold for a friend.
           </p>
