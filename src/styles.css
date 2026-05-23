@@ -65,7 +65,7 @@
 
   --gold: oklch(0.52 0.20 255);                   /* token reused for blue accent */
   --emerald-deep: oklch(0.30 0.10 255);
-  --cream: oklch(0.20 0.04 255);                  /* swapped: dark text on light bg */
+  --cream: oklch(0.99 0.003 250);                 /* light text for use on dark image overlays */
 
   --destructive: oklch(0.60 0.22 25);
   --destructive-foreground: oklch(0.99 0.003 250);
