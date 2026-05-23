@@ -1,4 +1,9 @@
 import raw from "@/data/listings.json";
+import catBung from "@/assets/cat-bungalow.jpg";
+import catPlot from "@/assets/cat-plot.jpg";
+import catFlat from "@/assets/cat-flat.jpg";
+import catComm from "@/assets/cat-commercial.jpg";
+import hero from "@/assets/hero-belagavi.jpg";
 
 export type Listing = {
   sn: string | null;
