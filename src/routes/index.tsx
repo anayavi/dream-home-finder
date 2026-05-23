@@ -39,8 +39,8 @@ function Home() {
       {/* HERO */}
       <section className="relative h-[100svh] min-h-[720px] w-full overflow-hidden">
         <img src={hero} alt="Belagavi at twilight, foothills of the Western Ghats" width={1920} height={1280} className="absolute inset-0 w-full h-full object-cover scale-105" />
-        <div className="absolute inset-0 bg-gradient-mist" />
-        <div className="absolute inset-0 bg-background/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/20" />
+        <div className="absolute inset-0 bg-foreground/20" />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-10 h-full flex flex-col justify-end pb-24">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-gold animate-rise">
