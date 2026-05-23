@@ -3,21 +3,23 @@ import { useMemo, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ListingCard } from "@/components/ListingCard";
-import { listings, allTypes, allAreas } from "@/lib/listings";
+import { listings, allTypes, allAreas, PRICE_BUCKETS } from "@/lib/listings";
 import { Search, X } from "lucide-react";
 
-type Search = { type?: string; area?: string; q?: string };
+type SearchParams = { type?: string; area?: string; q?: string; min?: number; max?: number };
 
 export const Route = createFileRoute("/listings")({
-  validateSearch: (s: Record<string, unknown>): Search => ({
+  validateSearch: (s: Record<string, unknown>): SearchParams => ({
     type: typeof s.type === "string" ? s.type : undefined,
     area: typeof s.area === "string" ? s.area : undefined,
     q: typeof s.q === "string" ? s.q : undefined,
+    min: typeof s.min === "number" ? s.min : s.min ? Number(s.min) || undefined : undefined,
+    max: typeof s.max === "number" ? s.max : s.max ? Number(s.max) || undefined : undefined,
   }),
   head: () => ({
     meta: [
       { title: "Listings — Belagavi Estates" },
-      { name: "description", content: "Browse 1,400+ verified plots, bungalows, flats and commercial properties across Belagavi." },
+      { name: "description", content: "Browse 1,400+ verified plots, bungalows, flats and commercial properties across Belagavi. Filter by price, type and neighbourhood." },
     ],
   }),
   component: Listings,
@@ -34,6 +36,8 @@ function Listings() {
     return listings.filter((l) => {
       if (sp.type && l.type_norm !== sp.type) return false;
       if (sp.area && l.area_norm !== sp.area) return false;
+      if (sp.min != null && (l.price_val == null || l.price_val < sp.min)) return false;
+      if (sp.max != null && (l.price_val == null || l.price_val > sp.max)) return false;
       if (needle) {
         const hay = `${l.type_norm} ${l.area_norm} ${l.landmark ?? ""} ${l.size ?? ""} ${l.additional ?? ""}`.toLowerCase();
         if (!hay.includes(needle)) return false;
@@ -42,12 +46,14 @@ function Listings() {
     });
   }, [sp]);
 
-  const update = (patch: Partial<Search>) => {
-    nav({ search: (prev: Search) => ({ ...prev, ...patch }) });
+  const update = (patch: Partial<SearchParams>) => {
+    nav({ search: (prev: SearchParams) => ({ ...prev, ...patch }) });
     setVisible(36);
   };
 
-  const active = !!(sp.type || sp.area || sp.q);
+  const active = !!(sp.type || sp.area || sp.q || sp.min != null || sp.max != null);
+  const maxOptions = PRICE_BUCKETS.filter((b) => sp.min == null || b.value > sp.min);
+  const minOptions = PRICE_BUCKETS.filter((b) => sp.max == null || b.value < sp.max);
 
   return (
     <div className="min-h-screen pt-16">
@@ -66,7 +72,7 @@ function Listings() {
         <div className="mx-auto max-w-[1400px] px-6 lg:px-10 py-4 flex flex-wrap items-center gap-3">
           <form
             onSubmit={(e) => { e.preventDefault(); update({ q: q || undefined }); }}
-            className="flex items-center gap-2 bg-card rounded-full px-4 py-2 border border-border flex-1 min-w-[240px] max-w-md"
+            className="flex items-center gap-2 bg-card rounded-full px-4 py-2 border border-border flex-1 min-w-[200px] max-w-md"
           >
             <Search className="w-4 h-4 text-muted-foreground" />
             <input
@@ -79,7 +85,7 @@ function Listings() {
           <select
             value={sp.type ?? ""}
             onChange={(e) => update({ type: e.target.value || undefined })}
-            className="bg-card border border-border rounded-full px-4 py-2 text-sm outline-none hover:border-gold/50 transition-colors"
+            className="bg-card border border-border rounded-full px-4 py-2 text-sm outline-none hover:border-gold/60 transition-colors"
           >
             <option value="">All types</option>
             {allTypes.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -87,11 +93,36 @@ function Listings() {
           <select
             value={sp.area ?? ""}
             onChange={(e) => update({ area: e.target.value || undefined })}
-            className="bg-card border border-border rounded-full px-4 py-2 text-sm outline-none hover:border-gold/50 transition-colors max-w-[200px]"
+            className="bg-card border border-border rounded-full px-4 py-2 text-sm outline-none hover:border-gold/60 transition-colors max-w-[200px]"
           >
             <option value="">All neighbourhoods</option>
             {allAreas.map((a) => <option key={a} value={a}>{a}</option>)}
           </select>
+
+          {/* Price range */}
+          <div className="flex items-center gap-2 bg-card border border-border rounded-full px-2 py-1">
+            <span className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground pl-2">Price</span>
+            <select
+              value={sp.min ?? ""}
+              onChange={(e) => update({ min: e.target.value ? Number(e.target.value) : undefined })}
+              className="bg-transparent text-sm outline-none px-2 py-1 hover:text-gold transition-colors"
+              aria-label="Minimum price"
+            >
+              <option value="">Min</option>
+              {minOptions.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
+            </select>
+            <span className="text-muted-foreground">–</span>
+            <select
+              value={sp.max ?? ""}
+              onChange={(e) => update({ max: e.target.value ? Number(e.target.value) : undefined })}
+              className="bg-transparent text-sm outline-none px-2 py-1 hover:text-gold transition-colors"
+              aria-label="Maximum price"
+            >
+              <option value="">Max</option>
+              {maxOptions.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
+            </select>
+          </div>
+
           {active && (
             <button onClick={() => { setQ(""); nav({ search: {} }); }}
               className="inline-flex items-center gap-1 text-xs uppercase tracking-widest text-gold hover:text-cream transition-colors">

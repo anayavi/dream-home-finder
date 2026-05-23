@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { listings, listingId, formatPrice } from "@/lib/listings";
+import { listings, listingId, formatPrice, imageForType } from "@/lib/listings";
 import { ArrowLeft, MapPin, Compass, Ruler, FileText, Calendar, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/listings/$id")({
@@ -46,6 +46,20 @@ function Detail() {
         <Link to="/listings" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-gold transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to the registry
         </Link>
+
+        <div className="mt-8 relative aspect-[21/9] rounded-2xl overflow-hidden border border-border/60">
+          <img
+            src={imageForType(l.type_norm)}
+            alt={`${l.type_norm} in ${l.area_norm}`}
+            width={1920}
+            height={820}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
+          <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 bg-background/80 backdrop-blur px-3 py-1.5 rounded-full text-[10px] uppercase tracking-[0.3em] text-gold border border-gold/30">
+            Representative image · {l.type_norm}
+          </div>
+        </div>
 
         <div className="mt-10 grid lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
