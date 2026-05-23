@@ -39,8 +39,8 @@ function Home() {
       {/* HERO */}
       <section className="relative h-[100svh] min-h-[720px] w-full overflow-hidden">
         <img src={hero} alt="Belagavi at twilight, foothills of the Western Ghats" width={1920} height={1280} className="absolute inset-0 w-full h-full object-cover scale-105" />
-        <div className="absolute inset-0 bg-gradient-mist" />
-        <div className="absolute inset-0 bg-background/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/20" />
+        <div className="absolute inset-0 bg-foreground/20" />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 lg:px-10 h-full flex flex-col justify-end pb-24">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-gold animate-rise">
@@ -117,14 +117,14 @@ function Home() {
               className="group relative aspect-[3/4] overflow-hidden rounded-lg border border-border/40 hover:border-gold/60 transition-all">
               <img src={catImages[t]} alt={t} width={1024} height={1280} loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent" />
               <div className="absolute inset-0 p-6 flex flex-col justify-between">
                 <div className="flex items-start justify-between">
-                  <span className="font-mono text-xs text-cream/80">{String(n).padStart(3, "0")}</span>
-                  <ArrowUpRight className="w-5 h-5 text-gold opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="font-mono text-xs text-cream/90">{String(n).padStart(3, "0")}</span>
+                  <ArrowUpRight className="w-5 h-5 text-cream opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-2">Category</div>
+                <div className="text-cream">
+                  <div className="text-[10px] uppercase tracking-[0.3em] text-cream/80 mb-2">Category</div>
                   <div className="font-display text-3xl">{t}</div>
                 </div>
               </div>
