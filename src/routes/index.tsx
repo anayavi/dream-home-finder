@@ -117,14 +117,14 @@ function Home() {
               className="group relative aspect-[3/4] overflow-hidden rounded-lg border border-border/40 hover:border-gold/60 transition-all">
               <img src={catImages[t]} alt={t} width={1024} height={1280} loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent" />
               <div className="absolute inset-0 p-6 flex flex-col justify-between">
                 <div className="flex items-start justify-between">
-                  <span className="font-mono text-xs text-cream/80">{String(n).padStart(3, "0")}</span>
-                  <ArrowUpRight className="w-5 h-5 text-gold opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="font-mono text-xs text-cream/90">{String(n).padStart(3, "0")}</span>
+                  <ArrowUpRight className="w-5 h-5 text-cream opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <div>
-                  <div className="text-[10px] uppercase tracking-[0.3em] text-gold mb-2">Category</div>
+                <div className="text-cream">
+                  <div className="text-[10px] uppercase tracking-[0.3em] text-cream/80 mb-2">Category</div>
                   <div className="font-display text-3xl">{t}</div>
                 </div>
               </div>
